@@ -121,10 +121,11 @@
                 <tr><th scope="row">Endpoints behind IDOR checks</th><td>~167</td></tr>
                 <tr><th scope="row">Lines of compliance policy</th><td>25,000+</td></tr>
                 <tr><th scope="row">Junior developers mentored</th><td>6</td></tr>
+                <tr><th scope="row">xUnit test methods written</th><td>59</td></tr>
                 <tr><th scope="row">Zed theme downloads</th><td>27,000+</td></tr>
               </tbody>
             </table>
-            <p class="figures__source">Sources: Argusoft project history and the Zed marketplace, September 2026.</p>
+            <p class="figures__source">Sources: Argusoft project history and the Zed marketplace, November 2026.</p>
           </aside>
         </div>
       </section>
@@ -157,7 +158,7 @@
           <li class="timeline__item timeline__item--now">
             <p class="timeline__when">Aug 2026 – present</p>
             <h3>Lead Solution Analyst, Pramaan</h3>
-            <p>Second promotion. Still building features hands-on. He also leads the CI/CD and integration work on a branch shared with several teammates, mentors 6 junior .NET developers (one now ships production code independently), and delegates directly to one dedicated junior developer.</p>
+            <p>Second promotion. Still building features hands-on: a git-backed baseline script editor with AI drafting, an admin-to-user chat in the desktop app, retries and a dead-letter list for stuck agent updates, and a new design system for the portal UI. He also leads the CI/CD and integration work on a branch shared with several teammates, mentors 6 junior .NET developers (one now ships production code independently), and delegates directly to one dedicated junior developer.</p>
           </li>
         </ol>
       </section>
@@ -203,7 +204,19 @@
           </article>
           <article class="brief">
             <h4>Remote-terminal consent</h4>
-            <p>Windows services can’t reliably show a prompt in the user’s session (Session-0 isolation). He replaced a fragile <code>CreateProcessAsUser</code> call with a WPF dialog launched by a scheduled task, plus a zenity prompt on Linux. No operator can open a remote shell without the user’s approval. One commit in this work was co-written with Claude.</p>
+            <p>Windows services can’t reliably show a prompt in the user’s session (Session-0 isolation). He replaced a fragile <code>CreateProcessAsUser</code> call with a scheduled task that opens the desktop app’s consent window in the user’s session, with the same flow on Linux. No operator can open a remote shell without the user’s approval, and every outcome is written to an audit log. One commit in this work was co-written with Claude.</p>
+          </article>
+          <article class="brief">
+            <h4>Baseline script editor</h4>
+            <p>A git-backed repository and in-browser editor for baseline scripts. Every save is a commit, a content hash rejects edits made on a stale copy, and each organization can write only inside its own folder. Scripts are syntax-checked as Bash, PowerShell or Python without ever being run, with live lint marks in the editor.</p>
+          </article>
+          <article class="brief">
+            <h4>Admin chat with endpoint users</h4>
+            <p>An admin can message the person at a machine, and the person can reply from the desktop app. The server is the source of truth, with a sequence cursor, delivered and read receipts and idempotent sends, so an offline machine catches up when it returns. Message bodies are kept out of logs.</p>
+          </article>
+          <article class="brief">
+            <h4>Updates that retry sensibly</h4>
+            <p>An agent that can’t update retries with delays that double from one to 15 minutes, remembers its attempts across restarts, and after 15 attempts lands on a dead-letter list. An alert bell in the portal header shows stuck updates and baseline drift. Reconnects use jittered backoff, so a fleet that drops together doesn’t return together.</p>
           </article>
           <article class="brief">
             <h4>Scheduled compliance runs</h4>
@@ -331,6 +344,10 @@
 
           <div class="ai__side">
             <article class="story">
+              <h3 class="story__title">Scripts written by AI, checked like untrusted input</h3>
+              <p>Admins can ask an LLM to draft or revise a baseline script. The prompt tells the model to treat pasted scripts and context as data, not instructions, and to refuse requests that aren’t about a machine script. The draft is then syntax-checked, sent back for one repair if it fails, and scanned for ten risky patterns such as recursive deletes of a root directory, <code>curl</code> piped to a shell and <code>Invoke-Expression</code>, with warnings shown beside it. It was hardened by design, not red-teamed.</p>
+            </article>
+            <article class="story">
               <p class="stamp">In progress, not shipped</p>
               <h3 class="story__title">An agentic security assistant</h3>
               <p>A prototype LLM tool-calling loop on Ollama with 10 investigative tools backed by Wazuh, a live investigation view streamed over SignalR, and findings saved with EF Core. He wrote its ~3,300 lines of unit tests himself. It lives on an unmerged branch.</p>
@@ -387,7 +404,7 @@
         <div class="editorials">
           <article>
             <h3>Fail loudly</h3>
-            <p>Offline agents now fail visibly instead of reporting success. Failed imports no longer show a success message. The password-expiry policy got a follow-up when it started locking people out. Many of his fixes turn a silent failure into a visible one.</p>
+            <p>Offline agents now fail visibly instead of reporting success. Failed imports no longer show a success message. The password-expiry policy got a follow-up when it started locking people out. Updates that keep failing now land in a dead-letter list and an alert bell instead of retrying in silence. Many of his fixes turn a silent failure into a visible one.</p>
           </article>
           <article>
             <h3>Pick the simpler pattern when it fits</h3>
@@ -414,7 +431,7 @@
         <div class="ads">
           <div class="ad ad--wide">
             <h3>Primary stack, daily use</h3>
-            <p>C#, .NET Core and ASP.NET Core (~4 years). CQRS and MediatR. Entity Framework Core and LINQ. Angular with TypeScript (2 years). SignalR and WebSockets. Docker (3 years). System design, REST API design, SOLID and design patterns.</p>
+            <p>C#, .NET Core and ASP.NET Core (~4 years). CQRS and MediatR. Entity Framework Core and LINQ. Strong SQL (SQL Server, PostgreSQL). Angular with TypeScript (2 years). SignalR and WebSockets. Docker (3 years). System design, REST API design, SOLID and design patterns.</p>
           </div>
           <div class="ad">
             <h3>Security engineering</h3>
@@ -422,11 +439,11 @@
           </div>
           <div class="ad">
             <h3>AI and LLMs</h3>
-            <p>Retrieval-augmented generation. LLM APIs: OpenAI, Google Gemini, local Ollama. Agentic tool-calling (prototype). Claude Code and Gemini CLI, daily.</p>
+            <p>Retrieval-augmented generation. LLM APIs: OpenAI, Google Gemini, local Ollama. Agentic tool-calling (prototype). Prompt-injection-aware script generation. Claude Code and Gemini CLI, daily.</p>
           </div>
           <div class="ad">
             <h3>Working knowledge</h3>
-            <p>Azure: App Services, Functions and CI/CD pipelines. Python for scripting. SQL through EF Core and LINQ. xUnit. gRPC, Hangfire, OpenTelemetry, Serilog. Jenkins.</p>
+            <p>Azure: App Services, Functions, Application Insights and CI/CD pipelines. Python for scripting, and PHP. Stored procedures, MariaDB, MongoDB, Elasticsearch. Microservices, OAuth 2.0, JWT, API versioning. xUnit, Postman, Playwright, n8n. gRPC, Hangfire, OpenTelemetry, Serilog. Jenkins.</p>
           </div>
           <div class="ad">
             <h3>Foundations</h3>

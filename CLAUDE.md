@@ -20,7 +20,8 @@ All copy on the site must come from this brief. It is fact-checked, and its cons
 
 - Never invent a number, date, skill, or years-of-experience claim. If something is missing, it's listed in the brief's §11 "Open items" — ask Sachin instead of filling it in. §13 records his later answers and confirmed additions; it overrides §11.
 - Use only the metrics in §8 exactly as written (no rounding up). Estimates flagged there (e.g. ~2 weeks → ~1 week) must be presented as estimates.
-- Never list anything in §9 "Confirmed gaps" (e.g. Node.js, GraphQL, Go, Java, Kubernetes, AWS, MongoDB) as a skill. Respect the depth labels (e.g. Python and SQL are secondary).
+- Never list anything in §9 "Confirmed gaps" (e.g. Node.js, GraphQL, Go, Java, Kubernetes, AWS) as a skill. Respect the depth labels (e.g. Python is secondary).
+- **Update 2026-11-21 (Sachin, in-session):** he confirmed he knows MongoDB, Elasticsearch, microservices, MariaDB, PHP, stored procedures, OAuth 2.0, JWT, API versioning, Azure Application Insights, Postman, Playwright and n8n, and wants SQL stated as "Strong SQL". They are listed in the Classifieds only (no project claims behind them), so this overrides §9/§11 for those items. The Nov 2026 work (baseline script editor, AI script generation, admin chat, update retry and dead-letter list, UI design system) is in production per Sachin. The consent brief no longer says "WPF": the code now launches the Avalonia desktop app's consent window.
 - Titles must be exact: Lead Solution Analyst (Aug 2026–present), Solution Analyst (Aug 2024–Aug 2026), Programmer Analyst (May 2022–Aug 2024), all at Argusoft Ind Ltd.
 - No people-management claims beyond: mentoring 6 juniors, delegating to 1 dedicated junior, and *leading* (not solely owning) shared CI/CD work.
 - The agentic security assistant and Fight Club are in progress. Never present them as shipped.
