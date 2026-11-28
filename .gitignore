@@ -21,3 +21,6 @@ desktop.ini
 .vscode/
 .idea/
 .zed/
+
+# Unfiltered writing notes: never commit, the repository is public
+notes/private/
