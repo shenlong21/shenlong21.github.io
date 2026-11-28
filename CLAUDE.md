@@ -70,4 +70,5 @@ Motion: the load animation (`.press-roll` + `.paper` unfold), the edition reprin
 - **No employer security detail**: no vulnerability types, security tool-to-fleet mapping, machine counts or incident descriptions.
 - Case studies are patterns with made-up setups. Keep the Draft stamp and `noindex` until Sachin approves publishing; work incidents need his employer's approval.
 
+- Writing leads, pictures support. A page engraving is a small ear beside its heading (`.section-head--eared` + `img.head-ear`, using `plate-<name>-small.webp`). A picture about one story sits beside its words (`img.story-pic`, or a `<!--art:name-->` diagram). Never a large picture on its own. Originals are in `EFO\R1\assets\site-originals`.
 - Preview with `node src/serve.js` (http://localhost:8000). Opening the files from disk blocks the 3D portrait and its head tracking.

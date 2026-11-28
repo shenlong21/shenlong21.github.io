@@ -10,6 +10,7 @@
             <p class="stamp">Work in progress</p>
             <h3 class="story__title">Fight Club: a 3D fighting game with netcode that has to agree with itself</h3>
             <p class="story__stack">C# and .NET on the server, TypeScript and Babylon.js in the browser</p>
+            <img class="story-pic" src="assets/plate-projects.webp" alt="Engraving of two boxers squaring up in a ring in front of meshing clockwork" width="1100" height="739" loading="lazy" />
             <p class="dropcap">A browser fighting game in the spirit of Bloody Roar 2. The combat simulation is deterministic fixed-point code, ported line for line from C# on the server to TypeScript on the client, and proven bit-identical by comparing golden-replay hashes.</p>
             <p>The client predicts its own inputs on a 60 Hz fixed timestep and corrects mispredictions with hard resyncs from server state rather than smoothing them over, because smoothing can hide real bugs. Game state travels in a hand-rolled binary protocol. The browser client uses WebSockets today; the server also speaks WebTransport.</p>
             <p class="story__links"><a href="https://github.com/shenlong21/fight-club">Source on GitHub</a> <a href="https://github.com/shenlong21/fight-club/blob/HEAD/ARCHITECTURE.md">Architecture notes</a></p>

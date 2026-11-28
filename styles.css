@@ -316,6 +316,7 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
   margin-top: 3rem; padding-top: 1.25rem; border-top: var(--rule-thick);
 }
 .story--who .facts { grid-column: 2; grid-row: 1 / span 2; }
+.story--who__lead { grid-column: 1; }
 .facts { list-style: none; }
 .facts li { padding: .5rem 0; border-bottom: var(--rule-dotted); }
 .facts li:first-child { padding-top: 0; }
@@ -415,6 +416,26 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
 .finding__line { display: block; overflow-wrap: anywhere; margin: .25rem 0; }
 .finding__why { font-size: .92rem; }
 
+/* ---------- Engravings and illustrated stories ---------- */
+/* A heading's ear: a small supporting engraving at the right, never competing with the writing */
+.section-head--eared { position: relative; min-height: 9.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.section-head--eared .deck { max-width: 46ch; }
+.head-ear {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: 9.5rem; width: auto;
+  mix-blend-mode: multiply; opacity: .82; filter: sepia(.15);
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+          mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+}
+/* A picture that belongs to one story, with the words running beside it */
+.story-pic { float: right; width: 44%; height: auto; margin: .25rem 0 1rem 1.75rem; mix-blend-mode: multiply; opacity: .87; filter: sepia(.15); }
+.workshop__grid .story--lead { columns: 1; display: flow-root; }
+.illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; margin-top: 2.5rem; padding-top: 1.5rem; border-top: var(--rule); }
+.illustrated--flip > div { order: 2; }
+.illustrated .art, .story--who__lead .art, .story .art { margin: 0 auto; width: 100%; }
+.story .art { margin-bottom: 1rem; break-inside: avoid; }
+.story--who__lead .art { margin-top: 1.25rem; }
+.teaser img { display: block; width: 100%; height: 9rem; object-fit: contain; mix-blend-mode: multiply; opacity: .87; filter: sepia(.15); margin-bottom: .4rem; }
+
 /* ---------- Illustrations ---------- */
 .art { max-width: 640px; margin: 0 auto 2.25rem; text-align: center; }
 .art figcaption { font-style: italic; font-size: .85rem; color: var(--ink-soft); border-bottom: var(--rule); padding: .5rem 0; }
@@ -454,6 +475,10 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
+  .head-ear { display: none; }
+  .section-head--eared { min-height: 0; }
+  .illustrated { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .illustrated--flip > div { order: 0; }
   .nameplate { min-height: 9rem; }
   .ear { height: 8rem; opacity: .6; }
   .teasers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -469,6 +494,7 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
 }
 
 @media (max-width: 640px) {
+  .story-pic { float: none; width: 100%; margin: 0 0 1rem; }
   .nameplate { min-height: 0; }
   .ear { display: none; }
   .teasers { grid-template-columns: 1fr; }

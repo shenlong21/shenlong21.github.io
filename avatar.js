@@ -142,10 +142,11 @@ const parentTurn = new THREE.Quaternion();
 const parentInverse = new THREE.Quaternion();
 addEventListener("pointermove", (e) => {
   const r = frame.getBoundingClientRect();
-  lookTarget.set(
-    THREE.MathUtils.clamp((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), -1, 1),
-    THREE.MathUtils.clamp((e.clientY - (r.top + r.height / 3)) / (innerHeight / 2), -1, 1),
-  );
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 3;
+  // Measure against the room on that side, so the head turns fully both ways wherever the portrait sits
+  const towards = (offset, before, after) => THREE.MathUtils.clamp(offset / Math.max(offset < 0 ? before : after, 120), -1, 1);
+  lookTarget.set(towards(e.clientX - x, x, innerWidth - x), towards(e.clientY - y, y, innerHeight - y));
 }, { passive: true });
 
 const clock = new THREE.Clock();

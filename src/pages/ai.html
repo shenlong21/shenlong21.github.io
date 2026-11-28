@@ -1,5 +1,6 @@
       <section id="ai" class="ai">
-        <header class="section-head">
+        <header class="section-head section-head--eared">
+          <img class="head-ear" src="assets/plate-ai-small.webp" alt="Engraving of a mechanical arm turning the page of a book in a library" width="480" height="323" />
           <span class="section-head__page">Page 5</span>
           <h2 class="headline">AI &amp; LLMs</h2>
           <p class="deck">Working LLM features, built with AI tools, and open about it.</p>
@@ -10,6 +11,7 @@
             <h3 class="story__title">RAG Document Q&amp;A answers only from your documents</h3>
             <p class="story__stack">ASP.NET Core and .NET 8, the OpenAI SDK, EF Core with SQLite</p>
             <p class="dropcap">Upload documents into a project, then ask questions or ask for a summary. An LLM writes the answer, but only from what’s in the documents. If they don’t contain the answer, it says so instead of guessing.</p>
+            <!--art:pipeline-->
             <ol class="pipeline">
               <li>Documents are split into ~500-token passages at sentence boundaries, with a 50-token overlap so no idea is lost at a boundary.</li>
               <li>Each passage is embedded as a vector and stored in SQLite, or in memory for tests.</li>

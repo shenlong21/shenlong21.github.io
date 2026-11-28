@@ -13,23 +13,23 @@ const nav = [
 const pages = {
   index: { title: 'The Jangir Chronicle: Sachin Jangir, full-stack .NET and security engineer' },
   career: { title: 'Career' },
-  engineering: { title: 'Engineering', art: [['slimming', 'One of the case files: the agent package.'], ['retry', 'How a stuck update is retried.']] },
-  security: { title: 'Security', art: [['gate', 'One authorization check in front of every record.']] },
+  engineering: { title: 'Engineering' },
+  security: { title: 'Security' },
   // a page can print several source files, one under the other
-  projects: { title: 'Projects', parts: ['projects', 'ai'], art: { projects: [['arena', 'Fight Club: the server and the client run the same fight.']], ai: [['pipeline', 'The document question-and-answer pipeline.']] } },
-  factcheck: { title: 'The Fact-Check Desk', art: [['desk', 'The desk at work.']], scripts: ['factcheck.js'] },
+  projects: { title: 'Projects', parts: ['projects', 'ai'] },
+  factcheck: { title: 'The Fact-Check Desk', scripts: ['factcheck.js'] },
   blog: { title: 'Case Studies', section: 'blog' },
   'blog-audit-rule': { title: 'An exclusion rule that never matched', section: 'blog' },
   classifieds: { title: 'Classifieds', parts: ['classifieds', 'letters'] },
 };
 
 const teasers = [
-  ['engineering', 'Engineering', 'The platform, and the bugs worth telling.', 'slimming'],
-  ['security', 'Security', 'Hardening, audits and detection.', 'gate'],
-  ['projects', 'Projects', 'Things built on his own time.', 'arena'],
-  ['factcheck', 'Fact-Check Desk', 'Paste a script and see what it would do wrong.', 'desk'],
-  ['projects.html#ai', 'AI &amp; LLMs', 'Working LLM features, openly built with AI.', 'pipeline'],
-  ['blog', 'Case Studies', 'Failures worth learning from.', 'press'],
+  ['engineering', 'Engineering', 'The platform, and the bugs worth telling.', 'engineering'],
+  ['security', 'Security', 'Hardening, audits and detection.', 'security'],
+  ['career', 'Career', 'From intern to Lead, one flight at a time.', 'career'],
+  ['factcheck', 'Fact-Check Desk', 'Paste a script and see what it would do wrong.', 'factcheck'],
+  ['projects.html#ai', 'AI &amp; LLMs', 'Working LLM features, openly built with AI.', 'ai'],
+  ['blog', 'Case Studies', 'Failures worth learning from.', 'casestudies'],
 ];
 
 const figure = (name, caption) => `        <figure class="art">${art[name]}<figcaption>${caption}</figcaption></figure>\n`;
@@ -47,7 +47,7 @@ function render(name, page) {
   }).join('\n');
   if (name === 'index') {
     const cards = teasers.map(([to, head, line, pic]) =>
-      `          <a class="teaser" href="${to.includes('.') ? to : `${to}.html`}">${art[pic].replace(/ id="h-/g, ' id="t-h-').replace(/url\(#h-/g, 'url(#t-h-')}<strong>${head}</strong><span>${line}</span></a>`).join('\n');
+      `          <a class="teaser" href="${to.includes('.') ? to : `${to}.html`}"><img src="assets/plate-${pic}-small.webp" alt="" width="480" height="320" loading="lazy" /><strong>${head}</strong><span>${line}</span></a>`).join('\n');
     body = body.replace('\n      </section>\n', () => `\n\n        <h2 class="subhead">Inside this edition</h2>\n        <div class="teasers">\n${cards}\n        </div>\n      </section>\n`);
   }
   const number = nav.findIndex(([id]) => id === current) + 1;

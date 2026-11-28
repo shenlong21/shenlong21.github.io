@@ -1,5 +1,6 @@
       <section id="engineering" class="engineering">
-        <header class="section-head">
+        <header class="section-head section-head--eared">
+          <img class="head-ear" src="assets/plate-engineering-small.webp" alt="Engraving of a drafting table with plans for gears in front of a steam engine" width="480" height="343" />
           <span class="section-head__page">Page 3</span>
           <h2 class="headline">Engineering</h2>
           <p class="deck">A company-wide platform on .NET Core, and a global health project before it.</p>
@@ -21,6 +22,23 @@
             <p>The simpler pattern was the right one.</p>
           </aside>
         </div>
+
+        <article class="illustrated" id="agent-package">
+          <div>
+            <h3 class="story__title">The agent that grew too big</h3>
+            <p>The endpoint agent’s published folder had reached 384 MB, with the same files copied across its plugins.</p>
+            <p>He split the updater into a light program of its own, kept one copy of each shared file and updated the Jenkins pipelines that ship it. The folder fell to about 187 MB.</p>
+          </div>
+          <!--art:slimming-->
+        </article>
+
+        <article class="illustrated illustrated--flip">
+          <div>
+            <h3 class="story__title">Updates that retry sensibly</h3>
+            <p>An agent that can’t update retries with delays that double from one to 15 minutes, remembers its attempts across restarts, and after 15 attempts lands on a dead-letter list. An alert bell in the portal header shows stuck updates and baseline drift. Reconnects use jittered backoff, so a fleet that drops together doesn’t return together.</p>
+          </div>
+          <!--art:retry-->
+        </article>
 
         <details class="more">
           <summary>More built on the platform</summary>
@@ -50,10 +68,6 @@
             <p>An admin can message the person at a machine, and the person can reply from the desktop app. The server is the source of truth, with a sequence cursor, delivered and read receipts and idempotent sends, so an offline machine catches up when it returns. Message bodies are kept out of logs.</p>
           </article>
           <article class="brief">
-            <h4>Updates that retry sensibly</h4>
-            <p>An agent that can’t update retries with delays that double from one to 15 minutes, remembers its attempts across restarts, and after 15 attempts lands on a dead-letter list. An alert bell in the portal header shows stuck updates and baseline drift. Reconnects use jittered backoff, so a fleet that drops together doesn’t return together.</p>
-          </article>
-          <article class="brief">
             <h4>Scheduled compliance runs</h4>
             <p>Hangfire-backed recurring runs, with a separate path for offline agents so a disconnected machine fails visibly instead of reporting success.</p>
           </article>
@@ -66,7 +80,10 @@
 
         <article class="story story--who">
           <h3 class="story__title">A global health project: from developer to primary maintainer</h3>
-          <p>A global health organization’s platform serving ~150 users in 5 countries, with an Angular frontend and a .NET backend on Azure. May 2022 to August 2024.</p>
+          <div class="story--who__lead">
+            <p>A global health organization’s platform serving ~150 users in 5 countries, with an Angular frontend and a .NET backend on Azure. May 2022 to August 2024.</p>
+            <!--art:gate-->
+          </div>
           <ul class="facts">
             <li>Added a centralized authorization framework, enforced across 16 of 18 controllers (~167 endpoints).</li>
             <li>Migrated the backend from .NET 5 to .NET 8, fixing breaking changes across dependent services.</li>
