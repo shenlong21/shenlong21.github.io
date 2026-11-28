@@ -33,7 +33,7 @@
         if (!event.viewTransition || !from) return;
         // The slide replaces the opening animation
         document.documentElement.dataset.intro = "seen";
-        const order = ["index","career","engineering","security","ai","projects","factcheck","blog","classifieds","letters"];
+        const order = ["index","career","engineering","security","projects","factcheck","blog","classifieds"];
         const at = (url) => {
           const name = new URL(url, location.href).pathname.split("/").pop().replace(".html", "") || "index";
           const i = order.indexOf(name.startsWith("blog") ? "blog" : name);
@@ -58,19 +58,15 @@
         <span>Gandhinagar, Gujarat</span>
         <time id="dateline"></time>
       </div>
-      <p class="masthead__title"><a href="index.html">The Jangir Chronicle</a></p>
-      <p class="masthead__motto">“All the Code That’s Fit to Ship”</p>
       <nav class="sections" aria-label="Sections">
         <a href="index.html" data-page="index">Front page</a>
         <a href="career.html" data-page="career">Career</a>
         <a href="engineering.html" data-page="engineering">Engineering</a>
         <a href="security.html" data-page="security">Security</a>
-        <a href="ai.html" data-page="ai">AI &amp; LLMs</a>
         <a href="projects.html" data-page="projects">Projects</a>
         <a href="factcheck.html" data-page="factcheck">Fact-Check</a>
         <a href="blog.html" data-page="blog" aria-current="page" class="is-active">Case Studies</a>
         <a href="classifieds.html" data-page="classifieds">Classifieds</a>
-        <a href="letters.html" data-page="letters">Letters</a>
       </nav>
     </header>
 

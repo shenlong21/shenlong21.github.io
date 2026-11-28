@@ -109,6 +109,29 @@ code { font-family: var(--f-code); font-size: .85em; }
   border-top: var(--rule); border-bottom: var(--rule); padding: .3rem 0;
 }
 
+/* Two engravings as the ears of the nameplate, printed into the paper: the white drops out, the ink
+   takes the paper's warmth and the edges fade, so they sit with the title rather than beside it */
+/* The title keeps its full size and may run a little over the engravings, which lie behind it */
+.nameplate { position: relative; display: grid; align-content: center; min-height: 13.5rem; }
+.nameplate > div { position: relative; z-index: 1; }
+.ear:first-child { left: 0; }
+.ear:last-child { right: 0; }
+.ear {
+  position: absolute; top: 50%; transform: translateY(-50%); height: 12.5rem; width: auto;
+  mix-blend-mode: multiply; opacity: .85; filter: sepia(.15);
+  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 66%, transparent 100%);
+          mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 66%, transparent 100%);
+}
+/* Fade the inner side, where the title crosses; the soft vignette stays on all edges */
+.ear:first-child, .ear:last-child {
+  --vignette: radial-gradient(ellipse 74% 72% at 50% 50%, #000 66%, transparent 100%);
+  --inward: linear-gradient(to var(--side), #000 42%, rgba(0, 0, 0, .18) 78%, rgba(0, 0, 0, .08));
+  -webkit-mask-image: var(--vignette), var(--inward); mask-image: var(--vignette), var(--inward);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.ear:first-child { --side: right; }
+.ear:last-child { --side: left; }
+
 .masthead__title {
   font-family: var(--f-blackletter); font-weight: 400;
   font-size: clamp(2.6rem, 9vw, 6.5rem); line-height: 1.1; margin: .75rem 0 .25rem;
@@ -135,10 +158,10 @@ code { font-family: var(--f-code); font-size: .85em; }
   font-family: var(--f-head); font-weight: 900; line-height: 1.05;
   font-size: clamp(2rem, 4.5vw, 3rem); text-wrap: balance;
 }
-.headline--huge { font-size: clamp(2.3rem, 6vw, 4.6rem); text-align: center; margin: 1.75rem auto .75rem; max-width: 22ch; }
+/* The page heading, set exactly like the picture caption it replaced */
+.headline--portrait { font: inherit; line-height: inherit; text-wrap: pretty; }
 .nobreak { white-space: nowrap; }
 .deck { font-style: italic; color: var(--ink-soft); font-size: 1.1rem; text-wrap: pretty; }
-.front > .deck { text-align: center; max-width: 62ch; margin: 0 auto 1.75rem; }
 
 .dropcap::first-letter {
   font-family: var(--f-head); font-weight: 900; float: left;
@@ -360,7 +383,7 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
 .colophon p { max-width: 75ch; }
 
 /* ---------- Case files ---------- */
-.casefiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.casefiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; padding-top: 1.5rem; border-top: var(--rule); }
 .casefile { border: var(--rule); border-top: var(--rule-thick); padding: 1rem 1.1rem; background: var(--paper-dark); font-size: .93rem; }
 .casefile__result { font-family: var(--f-head); line-height: 1.05; font-variant-numeric: lining-nums; }
 .casefile__result strong { font-weight: 900; font-size: 2.3rem; color: var(--accent); }
@@ -412,7 +435,6 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
 
 /* ---------- Separate pages ---------- */
 .masthead__title a { text-decoration: none; }
-.page:not(.page--index) .masthead__title { font-size: clamp(2.2rem, 6vw, 3.8rem); }
 .edition > section:last-child { border-bottom: none; }
 .teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .teaser { display: grid; gap: .35rem; align-content: start; text-decoration: none; border: var(--rule); padding: .9rem; background: var(--paper-dark); }
@@ -432,6 +454,8 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
+  .nameplate { min-height: 9rem; }
+  .ear { height: 8rem; opacity: .6; }
   .teasers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .casefiles, .factcheck__grid { grid-template-columns: minmax(0, 1fr); }
   .front__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
@@ -445,6 +469,8 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
 }
 
 @media (max-width: 640px) {
+  .nameplate { min-height: 0; }
+  .ear { display: none; }
   .teasers { grid-template-columns: 1fr; }
   body { padding: 0; font-size: 1rem; }
   .masthead__meta { justify-content: center; }

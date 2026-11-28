@@ -6,8 +6,8 @@ const art = require('./art.js');
 const root = path.join(__dirname, '..');
 
 const nav = [
-  ['index', 'Front page'], ['career', 'Career'], ['engineering', 'Engineering'], ['security', 'Security'], ['ai', 'AI &amp; LLMs'],
-  ['projects', 'Projects'], ['factcheck', 'Fact-Check'], ['blog', 'Case Studies'], ['classifieds', 'Classifieds'], ['letters', 'Letters'],
+  ['index', 'Front page'], ['career', 'Career'], ['engineering', 'Engineering'], ['security', 'Security'],
+  ['projects', 'Projects'], ['factcheck', 'Fact-Check'], ['blog', 'Case Studies'], ['classifieds', 'Classifieds'],
 ];
 
 const pages = {
@@ -15,13 +15,12 @@ const pages = {
   career: { title: 'Career' },
   engineering: { title: 'Engineering', art: [['slimming', 'One of the case files: the agent package.'], ['retry', 'How a stuck update is retried.']] },
   security: { title: 'Security', art: [['gate', 'One authorization check in front of every record.']] },
-  ai: { title: 'AI and LLMs', art: [['pipeline', 'The document question-and-answer pipeline.']] },
-  projects: { title: 'Projects', art: [['arena', 'Fight Club: the server and the client run the same fight.']] },
+  // a page can print several source files, one under the other
+  projects: { title: 'Projects', parts: ['projects', 'ai'], art: { projects: [['arena', 'Fight Club: the server and the client run the same fight.']], ai: [['pipeline', 'The document question-and-answer pipeline.']] } },
   factcheck: { title: 'The Fact-Check Desk', art: [['desk', 'The desk at work.']], scripts: ['factcheck.js'] },
   blog: { title: 'Case Studies', section: 'blog' },
   'blog-audit-rule': { title: 'An exclusion rule that never matched', section: 'blog' },
-  classifieds: { title: 'Classifieds' },
-  letters: { title: 'Letters to the editor' },
+  classifieds: { title: 'Classifieds', parts: ['classifieds', 'letters'] },
 };
 
 const teasers = [
@@ -29,7 +28,7 @@ const teasers = [
   ['security', 'Security', 'Hardening, audits and detection.', 'gate'],
   ['projects', 'Projects', 'Things built on his own time.', 'arena'],
   ['factcheck', 'Fact-Check Desk', 'Paste a script and see what it would do wrong.', 'desk'],
-  ['ai', 'AI &amp; LLMs', 'Working LLM features, openly built with AI.', 'pipeline'],
+  ['projects.html#ai', 'AI &amp; LLMs', 'Working LLM features, openly built with AI.', 'pipeline'],
   ['blog', 'Case Studies', 'Failures worth learning from.', 'press'],
 ];
 
@@ -37,13 +36,18 @@ const figure = (name, caption) => `        <figure class="art">${art[name]}<figc
 
 function render(name, page) {
   const current = page.section || name;
-  let body = fs.readFileSync(path.join(__dirname, 'pages', `${name}.html`), 'utf8').replace(/\r\n/g, '\n');
-  body = body.replace(/<!--art:(\w+)-->/g, (_, key) => `<figure class="art">${art[key]}</figure>`);
-  // illustrations sit just under the page heading
-  if (page.art) body = body.replace('</header>\n', () => '</header>\n' + page.art.map(([k, c]) => figure(k, c)).join(''));
+  let body = (page.parts || [name]).map((part, index) => {
+    let text = fs.readFileSync(path.join(__dirname, 'pages', `${part}.html`), 'utf8').replace(/\r\n/g, '\n');
+    text = text.replace(/<!--art:(\w+)-->/g, (_, key) => `<figure class="art">${art[key]}</figure>`);
+    // illustrations sit just under the section heading; only the first section carries the page number
+    const pictures = Array.isArray(page.art) ? page.art : page.art?.[part];
+    if (pictures) text = text.replace('</header>\n', () => '</header>\n' + pictures.map(([k, c]) => figure(k, c)).join(''));
+    if (index > 0) text = text.replace(/[ \t]*<span class="section-head__page">[^<]*<\/span>\n/, '');
+    return text;
+  }).join('\n');
   if (name === 'index') {
     const cards = teasers.map(([to, head, line, pic]) =>
-      `          <a class="teaser" href="${to}.html">${art[pic].replace(/ id="h-/g, ' id="t-h-').replace(/url\(#h-/g, 'url(#t-h-')}<strong>${head}</strong><span>${line}</span></a>`).join('\n');
+      `          <a class="teaser" href="${to.includes('.') ? to : `${to}.html`}">${art[pic].replace(/ id="h-/g, ' id="t-h-').replace(/url\(#h-/g, 'url(#t-h-')}<strong>${head}</strong><span>${line}</span></a>`).join('\n');
     body = body.replace('\n      </section>\n', () => `\n\n        <h2 class="subhead">Inside this edition</h2>\n        <div class="teasers">\n${cards}\n        </div>\n      </section>\n`);
   }
   const number = nav.findIndex(([id]) => id === current) + 1;
@@ -51,6 +55,16 @@ function render(name, page) {
   const at = nav.findIndex(([id]) => id === current);
   const corner = (step, rel, text) => (nav[at + step] ? `      <a href="${nav[at + step][0]}.html" rel="${rel}">${text(nav[at + step][1])}</a>\n` : '');
   const pager = `    <nav class="pager" aria-label="Turn the page">\n${corner(-1, 'prev', (label) => `← ${label}`)}${corner(1, 'next', (label) => `${label} →`)}    </nav>`;
+  // the nameplate belongs to the front page; inner pages start at the menu
+  const nameplate = name === 'index' ? `      <div class="nameplate">
+        <img class="ear" src="assets/masthead-india-gate.png" alt="Engraving of India Gate, New Delhi" width="540" height="619" />
+        <div>
+          <p class="masthead__title"><a href="index.html">The Jangir Chronicle</a></p>
+          <p class="masthead__motto">“All the Code That’s Fit to Ship”</p>
+        </div>
+        <img class="ear" src="assets/masthead-step-well.png" alt="Engraving of the Adalaj stepwell near Gandhinagar" width="420" height="520" />
+      </div>
+` : '';
   const title = name === 'index' ? page.title : `${page.title} | The Jangir Chronicle`;
   const url = `https://shenlong21.github.io/${name === 'index' ? '' : name + '.html'}`;
   const links = nav.map(([id, label]) => `        <a href="${id}.html" data-page="${id}"${id === current ? ' aria-current="page" class="is-active"' : ''}>${label}</a>`).join('\n');
@@ -121,9 +135,7 @@ function render(name, page) {
         <span>Gandhinagar, Gujarat</span>
         <time id="dateline"></time>
       </div>
-      <p class="masthead__title"><a href="index.html">The Jangir Chronicle</a></p>
-      <p class="masthead__motto">“All the Code That’s Fit to Ship”</p>
-      <nav class="sections" aria-label="Sections">
+${nameplate}      <nav class="sections" aria-label="Sections">
 ${links}
       </nav>
     </header>

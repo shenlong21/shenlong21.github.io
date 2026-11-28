@@ -63,7 +63,11 @@ Motion: the load animation (`.press-roll` + `.paper` unfold), the edition reprin
 - Edit `src/pages/*.html` (one section each), `src/build.js` (layout, nav, teasers) or `src/art.js` (inline SVG art), then run `node src/build.js`. Never edit the generated root `*.html`.
 - **No editions (2026-11-28).** One look, the former Morning; no switcher and no dark version. Ignore every earlier note about editions, `data-edition`, `data-for`, `?edition=` or the DWP night palette.
 - Moving between pages pulls the top sheet off the one below (also by swipe, arrow keys and the corner links) (CSS cross-document view transitions in `styles.css`, direction set in the head script of `src/build.js`). Chrome, Edge and Safari use view transitions; Firefox gets a two-half slide from `script.js`. Off under reduced motion.
+- The menu has 8 pages: AI is the second section of Projects (`projects.html#ai`) and Letters sits under Classifieds (`parts` in `src/build.js`).
+- The nameplate is on the front page only: title and motto between two engraved ears (`assets/masthead-india-gate.png` left, `masthead-step-well.png` right, `.ear`). Originals are outside the site in `EFO\R1\assets\site-originals`. Inner pages start with the dateline and menu.
 - The opening animation reveals top to bottom and plays only on the first visit (`localStorage.seenIntro`, sets `data-intro="seen"`). Remove that key to see it again.
 - **Never name employer-internal products or the client** (no Pramaan, Chakra, APT Install, WHO, JEE). Say "the platform", "the endpoint agent", "a global health organization".
 - **No employer security detail**: no vulnerability types, security tool-to-fleet mapping, machine counts or incident descriptions.
 - Case studies are patterns with made-up setups. Keep the Draft stamp and `noindex` until Sachin approves publishing; work incidents need his employer's approval.
+
+- Preview with `node src/serve.js` (http://localhost:8000). Opening the files from disk blocks the 3D portrait and its head tracking.

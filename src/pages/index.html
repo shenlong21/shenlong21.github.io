@@ -1,43 +1,13 @@
       <section id="front" class="front">
-        <h1 class="headline headline--huge">.NET <span class="nobreak">full-stack</span> engineer. Security engineer on the side.</h1>
-        <p class="deck">Sachin Jangir is a Lead Solution Analyst at Argusoft in Gandhinagar, Gujarat. He builds full-stack .NET platforms, secures the machines they manage, and builds with LLMs.</p>
-
-        <div class="casefiles" aria-label="Case files">
-          <article class="casefile">
-            <p class="casefile__result"><strong>384 → 187</strong> <span>MB</span></p>
-            <h3>The agent that grew too big</h3>
-            <dl>
-              <dt>Problem</dt><dd>The endpoint agent’s published folder reached 384 MB, with the same files copied across plugins.</dd>
-              <dt>Fix</dt><dd>Split out the updater and kept one copy of each shared file.</dd>
-            </dl>
-          </article>
-          <article class="casefile">
-            <p class="casefile__result"><strong>~167</strong> <span>endpoints</span></p>
-            <h3>One gate for many doors</h3>
-            <dl>
-              <dt>Problem</dt><dd>Every endpoint had to prove the caller may see the record it asks for.</dd>
-              <dt>Fix</dt><dd>One authorization framework across 16 of 18 controllers.</dd>
-            </dl>
-            <p class="casefile__more"><a href="engineering.html">Read the story</a></p>
-          </article>
-          <article class="casefile">
-            <p class="casefile__result"><strong>2</strong> <span>call sites</span></p>
-            <h3>The query that crashed</h3>
-            <dl>
-              <dt>Problem</dt><dd>A check inside an EF Core <code>.Where()</code> could not be turned into SQL.</dd>
-              <dt>Fix</dt><dd>Ran the query first, then filtered, and fixed the second place with the same fault.</dd>
-            </dl>
-            <p class="casefile__more"><a href="engineering.html">Read the story</a></p>
-          </article>
-        </div>
-
         <div class="front__grid">
-          <figure class="photo">
-            <div class="halftone halftone--portrait" id="portrait">
-              <img src="assets/portrait.webp" alt="Sachin Jangir, rendered from his 3D avatar" width="480" height="600" />
-            </div>
-            <figcaption>Sachin Jangir, rendered from his 3D avatar.</figcaption>
-          </figure>
+          <div class="portrait-column">
+            <figure class="photo">
+              <div class="halftone halftone--portrait" id="portrait">
+                <img src="assets/portrait.webp" alt="Sachin Jangir, rendered from his 3D avatar" width="480" height="600" />
+              </div>
+              <figcaption><h1 class="headline--portrait">.NET <span class="nobreak">full-stack</span> engineer. Security engineer on the side.</h1></figcaption>
+            </figure>
+          </div>
 
           <article class="lead">
             <h2 class="lead__title">From intern to Lead Solution Analyst, with two promotions on the way</h2>
@@ -53,17 +23,41 @@
             <table>
               <tbody>
                 <tr><th scope="row">People on the platform</th><td>350+</td></tr>
-                <tr><th scope="row">Internal security audits</th><td>5</td></tr>
-                <tr><th scope="row">Promotions since 2022</th><td>2</td></tr>
                 <tr><th scope="row">Pull requests reviewed</th><td>400+</td></tr>
-                <tr><th scope="row">Endpoints behind access checks</th><td>~167</td></tr>
-                <tr><th scope="row">Lines of compliance policy</th><td>25,000+</td></tr>
-                <tr><th scope="row">Junior developers mentored</th><td>6</td></tr>
                 <tr><th scope="row">xUnit test methods written</th><td>87</td></tr>
                 <tr><th scope="row">Zed theme downloads</th><td>27,000+</td></tr>
               </tbody>
             </table>
             <p class="figures__source">Sources: Argusoft project history and the Zed marketplace, November 2026.</p>
           </aside>
+        </div>
+
+        <div class="casefiles" aria-label="Case files">
+          <article class="casefile">
+            <p class="casefile__result"><strong>384 → 187</strong> <span>MB</span></p>
+            <h3>The agent that grew too big</h3>
+            <dl>
+              <dt>Problem</dt><dd>The endpoint agent’s published folder reached 384 MB, with the same files copied across plugins.</dd>
+              <dt>Fix</dt><dd>Split out the updater and kept one copy of each shared file.</dd>
+            </dl>
+          </article>
+          <article class="casefile">
+            <p class="casefile__result"><strong>350+</strong> <span>people use it</span></p>
+            <h3>From first design to daily use</h3>
+            <dl>
+              <dt>Brief</dt><dd>The company needed one platform to keep its machines in line and manage what gets installed.</dd>
+              <dt>His part</dt><dd>Set up the architecture, then built four modules on his own: allow-listing, inventory, one-time access and terminal consent.</dd>
+            </dl>
+            <p class="casefile__more"><a href="engineering.html">Read the story</a></p>
+          </article>
+          <article class="casefile">
+            <p class="casefile__result"><strong>95%</strong> <span>answered within a day</span></p>
+            <h3>The developer who became the maintainer</h3>
+            <dl>
+              <dt>Brief</dt><dd>A global health organization’s application, used in 5 countries, needed someone to keep it running.</dd>
+              <dt>His part</dt><dd>Grew into its primary maintainer, reviewing 400+ pull requests and releasing with no production rollbacks.</dd>
+            </dl>
+            <p class="casefile__more"><a href="career.html">Read the story</a></p>
+          </article>
         </div>
       </section>

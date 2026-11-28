@@ -32,7 +32,7 @@
         if (!event.viewTransition || !from) return;
         // The slide replaces the opening animation
         document.documentElement.dataset.intro = "seen";
-        const order = ["index","career","engineering","security","ai","projects","factcheck","blog","classifieds","letters"];
+        const order = ["index","career","engineering","security","projects","factcheck","blog","classifieds"];
         const at = (url) => {
           const name = new URL(url, location.href).pathname.split("/").pop().replace(".html", "") || "index";
           const i = order.indexOf(name.startsWith("blog") ? "blog" : name);
@@ -62,63 +62,37 @@
         <span>Gandhinagar, Gujarat</span>
         <time id="dateline"></time>
       </div>
-      <p class="masthead__title"><a href="index.html">The Jangir Chronicle</a></p>
-      <p class="masthead__motto">“All the Code That’s Fit to Ship”</p>
+      <div class="nameplate">
+        <img class="ear" src="assets/masthead-india-gate.png" alt="Engraving of India Gate, New Delhi" width="540" height="619" />
+        <div>
+          <p class="masthead__title"><a href="index.html">The Jangir Chronicle</a></p>
+          <p class="masthead__motto">“All the Code That’s Fit to Ship”</p>
+        </div>
+        <img class="ear" src="assets/masthead-step-well.png" alt="Engraving of the Adalaj stepwell near Gandhinagar" width="420" height="520" />
+      </div>
       <nav class="sections" aria-label="Sections">
         <a href="index.html" data-page="index" aria-current="page" class="is-active">Front page</a>
         <a href="career.html" data-page="career">Career</a>
         <a href="engineering.html" data-page="engineering">Engineering</a>
         <a href="security.html" data-page="security">Security</a>
-        <a href="ai.html" data-page="ai">AI &amp; LLMs</a>
         <a href="projects.html" data-page="projects">Projects</a>
         <a href="factcheck.html" data-page="factcheck">Fact-Check</a>
         <a href="blog.html" data-page="blog">Case Studies</a>
         <a href="classifieds.html" data-page="classifieds">Classifieds</a>
-        <a href="letters.html" data-page="letters">Letters</a>
       </nav>
     </header>
 
     <main class="edition">
       <section id="front" class="front">
-        <h1 class="headline headline--huge">.NET <span class="nobreak">full-stack</span> engineer. Security engineer on the side.</h1>
-        <p class="deck">Sachin Jangir is a Lead Solution Analyst at Argusoft in Gandhinagar, Gujarat. He builds full-stack .NET platforms, secures the machines they manage, and builds with LLMs.</p>
-
-        <div class="casefiles" aria-label="Case files">
-          <article class="casefile">
-            <p class="casefile__result"><strong>384 → 187</strong> <span>MB</span></p>
-            <h3>The agent that grew too big</h3>
-            <dl>
-              <dt>Problem</dt><dd>The endpoint agent’s published folder reached 384 MB, with the same files copied across plugins.</dd>
-              <dt>Fix</dt><dd>Split out the updater and kept one copy of each shared file.</dd>
-            </dl>
-          </article>
-          <article class="casefile">
-            <p class="casefile__result"><strong>~167</strong> <span>endpoints</span></p>
-            <h3>One gate for many doors</h3>
-            <dl>
-              <dt>Problem</dt><dd>Every endpoint had to prove the caller may see the record it asks for.</dd>
-              <dt>Fix</dt><dd>One authorization framework across 16 of 18 controllers.</dd>
-            </dl>
-            <p class="casefile__more"><a href="engineering.html">Read the story</a></p>
-          </article>
-          <article class="casefile">
-            <p class="casefile__result"><strong>2</strong> <span>call sites</span></p>
-            <h3>The query that crashed</h3>
-            <dl>
-              <dt>Problem</dt><dd>A check inside an EF Core <code>.Where()</code> could not be turned into SQL.</dd>
-              <dt>Fix</dt><dd>Ran the query first, then filtered, and fixed the second place with the same fault.</dd>
-            </dl>
-            <p class="casefile__more"><a href="engineering.html">Read the story</a></p>
-          </article>
-        </div>
-
         <div class="front__grid">
-          <figure class="photo">
-            <div class="halftone halftone--portrait" id="portrait">
-              <img src="assets/portrait.webp" alt="Sachin Jangir, rendered from his 3D avatar" width="480" height="600" />
-            </div>
-            <figcaption>Sachin Jangir, rendered from his 3D avatar.</figcaption>
-          </figure>
+          <div class="portrait-column">
+            <figure class="photo">
+              <div class="halftone halftone--portrait" id="portrait">
+                <img src="assets/portrait.webp" alt="Sachin Jangir, rendered from his 3D avatar" width="480" height="600" />
+              </div>
+              <figcaption><h1 class="headline--portrait">.NET <span class="nobreak">full-stack</span> engineer. Security engineer on the side.</h1></figcaption>
+            </figure>
+          </div>
 
           <article class="lead">
             <h2 class="lead__title">From intern to Lead Solution Analyst, with two promotions on the way</h2>
@@ -134,12 +108,7 @@
             <table>
               <tbody>
                 <tr><th scope="row">People on the platform</th><td>350+</td></tr>
-                <tr><th scope="row">Internal security audits</th><td>5</td></tr>
-                <tr><th scope="row">Promotions since 2022</th><td>2</td></tr>
                 <tr><th scope="row">Pull requests reviewed</th><td>400+</td></tr>
-                <tr><th scope="row">Endpoints behind access checks</th><td>~167</td></tr>
-                <tr><th scope="row">Lines of compliance policy</th><td>25,000+</td></tr>
-                <tr><th scope="row">Junior developers mentored</th><td>6</td></tr>
                 <tr><th scope="row">xUnit test methods written</th><td>87</td></tr>
                 <tr><th scope="row">Zed theme downloads</th><td>27,000+</td></tr>
               </tbody>
@@ -148,13 +117,42 @@
           </aside>
         </div>
 
+        <div class="casefiles" aria-label="Case files">
+          <article class="casefile">
+            <p class="casefile__result"><strong>384 → 187</strong> <span>MB</span></p>
+            <h3>The agent that grew too big</h3>
+            <dl>
+              <dt>Problem</dt><dd>The endpoint agent’s published folder reached 384 MB, with the same files copied across plugins.</dd>
+              <dt>Fix</dt><dd>Split out the updater and kept one copy of each shared file.</dd>
+            </dl>
+          </article>
+          <article class="casefile">
+            <p class="casefile__result"><strong>350+</strong> <span>people use it</span></p>
+            <h3>From first design to daily use</h3>
+            <dl>
+              <dt>Brief</dt><dd>The company needed one platform to keep its machines in line and manage what gets installed.</dd>
+              <dt>His part</dt><dd>Set up the architecture, then built four modules on his own: allow-listing, inventory, one-time access and terminal consent.</dd>
+            </dl>
+            <p class="casefile__more"><a href="engineering.html">Read the story</a></p>
+          </article>
+          <article class="casefile">
+            <p class="casefile__result"><strong>95%</strong> <span>answered within a day</span></p>
+            <h3>The developer who became the maintainer</h3>
+            <dl>
+              <dt>Brief</dt><dd>A global health organization’s application, used in 5 countries, needed someone to keep it running.</dd>
+              <dt>His part</dt><dd>Grew into its primary maintainer, reviewing 400+ pull requests and releasing with no production rollbacks.</dd>
+            </dl>
+            <p class="casefile__more"><a href="career.html">Read the story</a></p>
+          </article>
+        </div>
+
         <h2 class="subhead">Inside this edition</h2>
         <div class="teasers">
           <a class="teaser" href="engineering.html"><svg class="art__svg" viewBox="0 0 690 200" role="img" aria-label="Bar chart: the published agent folder fell from 384 MB to about 187 MB" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="t-h-slim" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="art__thin"/></pattern></defs><text x="0" y="52" class="art__text">Before</text><rect x="90" y="30" width="480" height="34" fill="url(#t-h-slim)" class="art__box"/><text x="580" y="53" class="art__num">384 MB</text><text x="0" y="132" class="art__text">After</text><rect x="90" y="110" width="234" height="34" class="art__fill"/><text x="334" y="133" class="art__num">about 187 MB</text><line x1="90" y1="14" x2="90" y2="170" class="art__line"/><text x="90" y="192" class="art__text art__text--small">Updater split out, one copy of each shared file</text></svg><strong>Engineering</strong><span>The platform, and the bugs worth telling.</span></a>
           <a class="teaser" href="security.html"><svg class="art__svg" viewBox="0 0 640 220" role="img" aria-label="Diagram: every request passes one authorization check before reaching a record" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="t-h-gate" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="art__thin"/></pattern></defs><rect x="10" y="20" width="130" height="40" class="art__box "/><text x="75" y="45" text-anchor="middle" class="art__text">Request</text><rect x="10" y="90" width="130" height="40" class="art__box "/><text x="75" y="115" text-anchor="middle" class="art__text">Request</text><rect x="10" y="160" width="130" height="40" class="art__box "/><text x="75" y="185" text-anchor="middle" class="art__text">Request</text><rect x="260" y="10" width="130" height="200" fill="url(#t-h-gate)" class="art__box"/><rect x="267" y="88" width="116" height="44" class="art__box art__plate"/><text x="325" y="115" text-anchor="middle" class="art__text">One check</text><line x1="140" y1="40" x2="258" y2="80" class="art__line"/><polygon points="258,80 249.0681862566908,81.10575913056739 251.58172465988235,73.69082084115233" class="art__head"/><line x1="140" y1="110" x2="258" y2="110" class="art__line"/><polygon points="258,110 249.8959760788259,113.91468980700107 249.8959760788259,106.08531019299893" class="art__head"/><line x1="140" y1="180" x2="258" y2="140" class="art__line"/><polygon points="258,140 251.58172465988235,146.30917915884768 249.0681862566908,138.8942408694326" class="art__head"/><line x1="392" y1="110" x2="488" y2="110" class="art__line"/><polygon points="488,110 479.8959760788259,113.91468980700107 479.8959760788259,106.08531019299893" class="art__head"/><rect x="490" y="80" width="140" height="60" class="art__box art__accent"/><text x="560" y="115" text-anchor="middle" class="art__text">Record</text></svg><strong>Security</strong><span>Hardening, audits and detection.</span></a>
           <a class="teaser" href="projects.html"><svg class="art__svg" viewBox="0 0 640 200" role="img" aria-label="Two fighters facing each other on a platform, with server and client in step" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="t-h-arena" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="art__thin"/></pattern></defs><rect x="40" y="160" width="560" height="22" fill="url(#t-h-arena)" class="art__box"/><g class="art__line"><circle cx="200" cy="70" r="18"/><path d="M200 88v38l-26 34M200 126l24 34M200 98l44-6M200 98l-26 22"/></g><g class="art__bold"><circle cx="440" cy="70" r="18"/><path d="M440 88v38l26 34M440 126l-24 34M440 98l-48 6M440 98l26 22"/></g><path d="M268 40h104" class="art__dash"/><text x="320" y="28" text-anchor="middle" class="art__text art__text--small">same simulation, two machines</text></svg><strong>Projects</strong><span>Things built on his own time.</span></a>
           <a class="teaser" href="factcheck.html"><svg class="art__svg" viewBox="0 0 640 220" role="img" aria-label="A magnifying glass over lines of a script" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="20" width="360" height="180" class="art__box"/><line x1="62" y1="48" x2="320" y2="48" class="art__line"/><line x1="62" y1="72" x2="250" y2="72" class="art__line"/><line x1="62" y1="96" x2="355" y2="96" class="art__line"/><line x1="62" y1="120" x2="200" y2="120" class="art__line"/><line x1="62" y1="144" x2="300" y2="144" class="art__line"/><line x1="62" y1="168" x2="230" y2="168" class="art__line"/><circle cx="390" cy="100" r="74" class="art__lens"/><line x1="332" y1="96" x2="448" y2="96" class="art__bold"/><line x1="444" y1="150" x2="560" y2="208" class="art__handle"/><text x="500" y="60" class="art__num">!</text></svg><strong>Fact-Check Desk</strong><span>Paste a script and see what it would do wrong.</span></a>
-          <a class="teaser" href="ai.html"><svg class="art__svg" viewBox="0 0 640 150" role="img" aria-label="Diagram of the retrieval pipeline: split, embed, search, answer or decline" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="40" width="120" height="56" class="art__box "/><text x="60" y="73" text-anchor="middle" class="art__text">Split</text><line x1="120" y1="68" x2="168" y2="68" class="art__line"/><polygon points="168,68 159.8959760788259,71.91468980700107 159.8959760788259,64.08531019299893" class="art__head"/><rect x="170" y="40" width="120" height="56" class="art__box "/><text x="230" y="73" text-anchor="middle" class="art__text">Embed</text><line x1="290" y1="68" x2="338" y2="68" class="art__line"/><polygon points="338,68 329.8959760788259,71.91468980700107 329.8959760788259,64.08531019299893" class="art__head"/><rect x="340" y="40" width="120" height="56" class="art__box "/><text x="400" y="73" text-anchor="middle" class="art__text">Search</text><line x1="460" y1="55" x2="518" y2="30" class="art__line"/><polygon points="518,30 512.1074287489465,36.80276444184699 509.00833052444426,29.612856561001816" class="art__head"/><line x1="460" y1="82" x2="518" y2="108" class="art__line"/><polygon points="518,108 509.0036756275903,108.25719211960568 512.2063295840826,101.11281021666146" class="art__head"/><rect x="520" y="8" width="120" height="44" class="art__box "/><text x="580" y="35" text-anchor="middle" class="art__text">Answer</text><rect x="520" y="88" width="120" height="44" class="art__box art__accent"/><text x="580" y="115" text-anchor="middle" class="art__text">Decline</text><text x="0" y="138" class="art__text art__text--small">No passage close enough means no model call</text></svg><strong>AI &amp; LLMs</strong><span>Working LLM features, openly built with AI.</span></a>
+          <a class="teaser" href="projects.html#ai"><svg class="art__svg" viewBox="0 0 640 150" role="img" aria-label="Diagram of the retrieval pipeline: split, embed, search, answer or decline" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="40" width="120" height="56" class="art__box "/><text x="60" y="73" text-anchor="middle" class="art__text">Split</text><line x1="120" y1="68" x2="168" y2="68" class="art__line"/><polygon points="168,68 159.8959760788259,71.91468980700107 159.8959760788259,64.08531019299893" class="art__head"/><rect x="170" y="40" width="120" height="56" class="art__box "/><text x="230" y="73" text-anchor="middle" class="art__text">Embed</text><line x1="290" y1="68" x2="338" y2="68" class="art__line"/><polygon points="338,68 329.8959760788259,71.91468980700107 329.8959760788259,64.08531019299893" class="art__head"/><rect x="340" y="40" width="120" height="56" class="art__box "/><text x="400" y="73" text-anchor="middle" class="art__text">Search</text><line x1="460" y1="55" x2="518" y2="30" class="art__line"/><polygon points="518,30 512.1074287489465,36.80276444184699 509.00833052444426,29.612856561001816" class="art__head"/><line x1="460" y1="82" x2="518" y2="108" class="art__line"/><polygon points="518,108 509.0036756275903,108.25719211960568 512.2063295840826,101.11281021666146" class="art__head"/><rect x="520" y="8" width="120" height="44" class="art__box "/><text x="580" y="35" text-anchor="middle" class="art__text">Answer</text><rect x="520" y="88" width="120" height="44" class="art__box art__accent"/><text x="580" y="115" text-anchor="middle" class="art__text">Decline</text><text x="0" y="138" class="art__text art__text--small">No passage close enough means no model call</text></svg><strong>AI &amp; LLMs</strong><span>Working LLM features, openly built with AI.</span></a>
           <a class="teaser" href="blog.html"><svg class="art__svg" viewBox="0 0 640 180" role="img" aria-label="A folded newspaper and a pencil" xmlns="http://www.w3.org/2000/svg"><path d="M110 30h300v130H110z" class="art__box"/><path d="M410 55h60v105h-60" class="art__box"/><line x1="130" y1="58" x2="390" y2="58" class="art__bold"/><line x1="130" y1="82" x2="250" y2="82" class="art__line"/><line x1="270" y1="82" x2="390" y2="82" class="art__line"/><line x1="130" y1="98" x2="250" y2="98" class="art__line"/><line x1="270" y1="98" x2="390" y2="98" class="art__line"/><line x1="130" y1="114" x2="250" y2="114" class="art__line"/><line x1="270" y1="114" x2="390" y2="114" class="art__line"/><line x1="130" y1="130" x2="250" y2="130" class="art__line"/><line x1="270" y1="130" x2="390" y2="130" class="art__line"/><line x1="130" y1="146" x2="250" y2="146" class="art__line"/><line x1="270" y1="146" x2="390" y2="146" class="art__line"/><g transform="rotate(38 540 90)"><rect x="480" y="80" width="130" height="18" class="art__box"/><polygon points="610,80 636,89 610,98" class="art__head"/></g></svg><strong>Case Studies</strong><span>Failures worth learning from.</span></a>
         </div>
       </section>

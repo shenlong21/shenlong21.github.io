@@ -32,7 +32,7 @@
         if (!event.viewTransition || !from) return;
         // The slide replaces the opening animation
         document.documentElement.dataset.intro = "seen";
-        const order = ["index","career","engineering","security","ai","projects","factcheck","blog","classifieds","letters"];
+        const order = ["index","career","engineering","security","projects","factcheck","blog","classifieds"];
         const at = (url) => {
           const name = new URL(url, location.href).pathname.split("/").pop().replace(".html", "") || "index";
           const i = order.indexOf(name.startsWith("blog") ? "blog" : name);
@@ -57,26 +57,22 @@
         <span>Gandhinagar, Gujarat</span>
         <time id="dateline"></time>
       </div>
-      <p class="masthead__title"><a href="index.html">The Jangir Chronicle</a></p>
-      <p class="masthead__motto">“All the Code That’s Fit to Ship”</p>
       <nav class="sections" aria-label="Sections">
         <a href="index.html" data-page="index">Front page</a>
         <a href="career.html" data-page="career">Career</a>
         <a href="engineering.html" data-page="engineering">Engineering</a>
         <a href="security.html" data-page="security">Security</a>
-        <a href="ai.html" data-page="ai">AI &amp; LLMs</a>
         <a href="projects.html" data-page="projects" aria-current="page" class="is-active">Projects</a>
         <a href="factcheck.html" data-page="factcheck">Fact-Check</a>
         <a href="blog.html" data-page="blog">Case Studies</a>
         <a href="classifieds.html" data-page="classifieds">Classifieds</a>
-        <a href="letters.html" data-page="letters">Letters</a>
       </nav>
     </header>
 
     <main class="edition">
       <section id="workshop" class="workshop">
         <header class="section-head">
-          <span class="section-head__page">Page 6</span>
+          <span class="section-head__page">Page 5</span>
           <h2 class="headline">Projects</h2>
           <p class="deck">Things he builds on his own time.</p>
         </header>
@@ -111,10 +107,53 @@
           </article>
         </div>
       </section>
+
+      <section id="ai" class="ai">
+        <header class="section-head">
+          <h2 class="headline">AI &amp; LLMs</h2>
+          <p class="deck">Working LLM features, built with AI tools, and open about it.</p>
+        </header>
+        <figure class="art"><svg class="art__svg" viewBox="0 0 640 150" role="img" aria-label="Diagram of the retrieval pipeline: split, embed, search, answer or decline" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="40" width="120" height="56" class="art__box "/><text x="60" y="73" text-anchor="middle" class="art__text">Split</text><line x1="120" y1="68" x2="168" y2="68" class="art__line"/><polygon points="168,68 159.8959760788259,71.91468980700107 159.8959760788259,64.08531019299893" class="art__head"/><rect x="170" y="40" width="120" height="56" class="art__box "/><text x="230" y="73" text-anchor="middle" class="art__text">Embed</text><line x1="290" y1="68" x2="338" y2="68" class="art__line"/><polygon points="338,68 329.8959760788259,71.91468980700107 329.8959760788259,64.08531019299893" class="art__head"/><rect x="340" y="40" width="120" height="56" class="art__box "/><text x="400" y="73" text-anchor="middle" class="art__text">Search</text><line x1="460" y1="55" x2="518" y2="30" class="art__line"/><polygon points="518,30 512.1074287489465,36.80276444184699 509.00833052444426,29.612856561001816" class="art__head"/><line x1="460" y1="82" x2="518" y2="108" class="art__line"/><polygon points="518,108 509.0036756275903,108.25719211960568 512.2063295840826,101.11281021666146" class="art__head"/><rect x="520" y="8" width="120" height="44" class="art__box "/><text x="580" y="35" text-anchor="middle" class="art__text">Answer</text><rect x="520" y="88" width="120" height="44" class="art__box art__accent"/><text x="580" y="115" text-anchor="middle" class="art__text">Decline</text><text x="0" y="138" class="art__text art__text--small">No passage close enough means no model call</text></svg><figcaption>The document question-and-answer pipeline.</figcaption></figure>
+
+        <div class="ai__grid">
+          <article class="story story--lead">
+            <h3 class="story__title">RAG Document Q&amp;A answers only from your documents</h3>
+            <p class="story__stack">ASP.NET Core and .NET 8, the OpenAI SDK, EF Core with SQLite</p>
+            <p class="dropcap">Upload documents into a project, then ask questions or ask for a summary. An LLM writes the answer, but only from what’s in the documents. If they don’t contain the answer, it says so instead of guessing.</p>
+            <ol class="pipeline">
+              <li>Documents are split into ~500-token passages at sentence boundaries, with a 50-token overlap so no idea is lost at a boundary.</li>
+              <li>Each passage is embedded as a vector and stored in SQLite, or in memory for tests.</li>
+              <li>A question is embedded the same way and compared to every passage by cosine similarity.</li>
+              <li>The best passages are packed into the prompt, capped at 3,000 tokens so retrieval can’t overflow the model’s context.</li>
+              <li>If nothing scores above 0.5 similarity, it answers “I couldn’t find relevant information” without calling the LLM at all.</li>
+            </ol>
+            <p><strong>Deliberate trade-offs.</strong> A linear scan instead of a vector database, because a few documents per project don’t need one; the <code>IVectorStore</code> interface lets an ANN index slot in later without touching callers. Thin wrappers over the OpenAI SDK with a configurable base URL let the same code run against OpenAI, Google Gemini and a local Ollama model, and all three are verified end to end.</p>
+            <p><strong>Honest limits.</strong> It hasn’t been load-tested or run on a large corpus, retrieval is O(n) per query, and the SDK wrapper is covered by a smoke test rather than unit tests.</p>
+            <p><strong>How it was built.</strong> With heavy use of Claude Code. He can explain and defend every decision above.</p>
+            <p class="story__links"><a href="https://github.com/shenlong21/rag-document-qa">Source on GitHub</a> <a href="https://github.com/shenlong21/rag-document-qa/blob/HEAD/ARCHITECTURE.md">Architecture notes</a></p>
+          </article>
+
+          <div class="ai__side">
+            <article class="story">
+              <h3 class="story__title">Scripts written by AI, checked like untrusted input</h3>
+              <p>Admins can ask an LLM to draft or revise a baseline script. The prompt tells the model to treat pasted scripts and context as data, not instructions, and to refuse requests that aren’t about a machine script. The draft is then syntax-checked, sent back for one repair if it fails, and scanned for ten risky patterns such as recursive deletes of a root directory, <code>curl</code> piped to a shell and <code>Invoke-Expression</code>, with warnings shown beside it. It was hardened by design, not red-teamed.</p>
+            </article>
+            <article class="story">
+              <p class="stamp">In progress, not shipped</p>
+              <h3 class="story__title">An agentic security assistant</h3>
+              <p>A prototype LLM tool-calling loop on Ollama with 10 investigative tools backed by security data, a live investigation view streamed over SignalR, and findings saved with EF Core. He wrote its ~3,300 lines of unit tests himself. It lives on an unmerged branch.</p>
+            </article>
+            <article class="story">
+              <h3 class="story__title">How he works</h3>
+              <p>Claude Code and Gemini CLI are part of his daily workflow. Where AI helped write something (the RAG project, one commit in the consent feature, this website) he says so.</p>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
     <nav class="pager" aria-label="Turn the page">
-      <a href="ai.html" rel="prev">← AI &amp; LLMs</a>
+      <a href="security.html" rel="prev">← Security</a>
       <a href="factcheck.html" rel="next">Fact-Check →</a>
     </nav>
 
