@@ -26,7 +26,7 @@ All copy on the site must come from this brief. It is fact-checked, and its cons
 - No people-management claims beyond: mentoring 6 juniors, delegating to 1 dedicated junior, and *leading* (not solely owning) shared CI/CD work.
 - The agentic security assistant and Fight Club are in progress. Never present them as shipped.
 - Disclose AI-assisted development where the brief says it applies.
-- Don't claim shared or other people's work (Chakra plugins, ClamAV integration, mTLS infra, etc.), and don't feature the GitHub repos listed in §7.
+- Don't claim shared or other people's work (the agent plugins, ClamAV integration, mTLS infra, etc.), and don't feature the GitHub repos listed in §7.
 - No LeetCode numbers and no LeetCode profile link.
 - Don't mention React anywhere on the site (§13): AI writes most of his React code. Position him as a .NET full-stack engineer.
 - Don't feature Bartan Turn (§13): too domestic for the positioning. The Workshop shows Fight Club, the DWP theme and Jerry.
@@ -66,7 +66,7 @@ Motion: the load animation (`.press-roll` + `.paper` unfold), the edition reprin
 - The menu has 8 pages: AI is the second section of Projects (`projects.html#ai`) and Letters sits under Classifieds (`parts` in `src/build.js`).
 - The nameplate is on the front page only: title and motto between two engraved ears (`assets/masthead-india-gate.png` left, `masthead-step-well.png` right, `.ear`). Originals are outside the site in `EFO\R1\assets\site-originals`. Inner pages start with the dateline and menu.
 - The opening animation reveals top to bottom and plays only on the first visit (`localStorage.seenIntro`, sets `data-intro="seen"`). Remove that key to see it again.
-- **Never name employer-internal products or the client** (no Pramaan, Chakra, APT Install, WHO, JEE). Say "the platform", "the endpoint agent", "a global health organization".
+- **Never name employer-internal products or the client** (no product, tool or client names, even in this file). Say "the platform", "the endpoint agent", "a global health organization".
 - **No employer security detail**: no vulnerability types, security tool-to-fleet mapping, machine counts or incident descriptions.
 - Case studies are patterns with made-up setups. Keep the Draft stamp and `noindex` until Sachin approves publishing; work incidents need his employer's approval.
 
