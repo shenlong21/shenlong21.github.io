@@ -1,0 +1,36 @@
+      <section id="workshop" class="workshop">
+        <header class="section-head">
+          <span class="section-head__page">Page 6</span>
+          <h2 class="headline">Projects</h2>
+          <p class="deck">Things he builds on his own time.</p>
+        </header>
+
+        <div class="workshop__grid">
+          <article class="story story--lead">
+            <p class="stamp">Work in progress</p>
+            <h3 class="story__title">Fight Club: a 3D fighting game with netcode that has to agree with itself</h3>
+            <p class="story__stack">C# and .NET on the server, TypeScript and Babylon.js in the browser</p>
+            <p class="dropcap">A browser fighting game in the spirit of Bloody Roar 2. The combat simulation is deterministic fixed-point code, ported line for line from C# on the server to TypeScript on the client, and proven bit-identical by comparing golden-replay hashes.</p>
+            <p>The client predicts its own inputs on a 60 Hz fixed timestep and corrects mispredictions with hard resyncs from server state rather than smoothing them over, because smoothing can hide real bugs. Game state travels in a hand-rolled binary protocol. The browser client uses WebSockets today; the server also speaks WebTransport.</p>
+            <p class="story__links"><a href="https://github.com/shenlong21/fight-club">Source on GitHub</a> <a href="https://github.com/shenlong21/fight-club/blob/HEAD/ARCHITECTURE.md">Architecture notes</a></p>
+          </article>
+
+          <article class="story">
+            <div class="halftone halftone--wide"><img src="assets/dwp-theme.webp" alt="The DWP dark theme in the Zed editor, showing an HTML file" width="1200" height="675" loading="lazy" /></div>
+            <h3 class="story__title">DWP, a theme for the Zed editor</h3>
+            <p>A minimal light and dark theme, published on the official Zed marketplace. 27,000+ downloads.</p>
+            <p class="story__links"><a href="https://github.com/shenlong21/zed-dwp-theme">Source on GitHub</a> <a href="https://zed.dev/extensions/dwp">Zed marketplace</a></p>
+          </article>
+
+          <article class="story">
+            <h3 class="story__title">SolutionView</h3>
+            <p>A .NET command-line tool that reads a solution and draws which projects depend on which, and on which packages, as JSON, Markdown or Mermaid. Early days: the first phase is the command line.</p>
+          </article>
+
+          <article class="story">
+            <h3 class="story__title">Jerry</h3>
+            <p>A SaltStack command manager he built for himself once endpoint commands outgrew his notes: projects, tasks and reusable command sets on a layered .NET API with EF Core and an Angular UI.</p>
+            <p class="story__links"><a href="https://github.com/shenlong21/Jerry">Source on GitHub</a></p>
+          </article>
+        </div>
+      </section>

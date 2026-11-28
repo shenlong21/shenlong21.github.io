@@ -51,3 +51,19 @@ Design tokens: paper, ink, `--accent`, `--desk` (the table behind the paper), ru
 Images go inside a `.halftone` container as an `<img>`; CSS applies the edition's newsprint filter and a fine dot screen.
 
 Motion: the load animation (`.press-roll` + `.paper` unfold), the edition reprint wipe, the timeline line, the 3D portrait, and hover feedback on buttons and nav are the only motion. All of it is off under `prefers-reduced-motion` (CSS media query; `script.js` checks it before animating or loading the avatar). Any new animation must respect that too.
+
+## Revamp (branch `revamp`, 2026-11-28)
+
+- Front page opens with three case files (`.casefiles`): problem, fix, result. Facts on them follow the same content rules.
+- The Opinion section is gone; its pull quote closes Engineering. Long lists sit in `<details class="more">`.
+- `factcheck.js` + `#factcheck` (the Fact-Check Desk) flags risky script lines in the browser. It must stay client-side, render with `textContent`, never echo a secret, and say it is not a security review. Written fresh; no employer code.
+
+## Multi-page layout (branch `revamp`, 2026-11-28; replaces the single-page notes above)
+
+- Edit `src/pages/*.html` (one section each), `src/build.js` (layout, nav, teasers) or `src/art.js` (inline SVG art), then run `node src/build.js`. Never edit the generated root `*.html`.
+- **No editions (2026-11-28).** One look, the former Morning; no switcher and no dark version. Ignore every earlier note about editions, `data-edition`, `data-for`, `?edition=` or the DWP night palette.
+- Moving between pages pulls the top sheet off the one below (also by swipe, arrow keys and the corner links) (CSS cross-document view transitions in `styles.css`, direction set in the head script of `src/build.js`). Chrome, Edge and Safari use view transitions; Firefox gets a two-half slide from `script.js`. Off under reduced motion.
+- The opening animation reveals top to bottom and plays only on the first visit (`localStorage.seenIntro`, sets `data-intro="seen"`). Remove that key to see it again.
+- **Never name employer-internal products or the client** (no Pramaan, Chakra, APT Install, WHO, JEE). Say "the platform", "the endpoint agent", "a global health organization".
+- **No employer security detail**: no vulnerability types, security tool-to-fleet mapping, machine counts or incident descriptions.
+- Case studies are patterns with made-up setups. Keep the Draft stamp and `noindex` until Sachin approves publishing; work incidents need his employer's approval.

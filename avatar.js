@@ -1,5 +1,5 @@
 // 3D portrait for the front page: the avatar is rendered to a texture, then printed as
-// halftone dots in the current edition's ink. Loaded only when motion and WebGL are available.
+// halftone dots in the page's ink. Loaded only when motion and WebGL are available.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
@@ -88,7 +88,7 @@ const screenScene = new THREE.Scene();
 screenScene.add(screen);
 const screenCamera = new THREE.Camera();
 
-// Ink colours come straight from the edition's CSS tokens (sRGB hex, used as-is)
+// Ink colours come straight from the CSS tokens (sRGB hex, used as-is)
 function tokenColour(name) {
   const n = parseInt(getComputedStyle(root).getPropertyValue(name).trim().slice(1), 16);
   return new THREE.Vector3((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255);
@@ -101,7 +101,6 @@ function setInk() {
   uLightInk.value = brightness(uInk.value) > brightness(uPaper.value) ? 1 : 0;
 }
 setInk();
-document.addEventListener("editionchange", setInk);
 
 function resize() {
   const { clientWidth: w, clientHeight: h } = frame;

@@ -1,0 +1,60 @@
+      <section id="security" class="security">
+        <header class="section-head">
+          <span class="section-head__page">Page 4</span>
+          <h2 class="headline">Security</h2>
+          <p class="deck">Hardening and auditing work at Argusoft, on an internal platform and a client project.</p>
+        </header>
+
+        <div class="security__grid">
+          <article class="story story--lead">
+            <h3 class="story__title">Hardening to a benchmark, not by hand</h3>
+            <div class="story__body">
+              <p class="dropcap">Sachin hardens Ubuntu and Windows endpoints against CIS Benchmarks, so that a new machine starts from a known, checked state.</p>
+              <p>He has written 25,000+ lines of compliance policy, including a full CIS Windows 11 benchmark.</p>
+              <p>The old workflow scored a machine, then needed hand-written remediation scripts for each failing check. Writing organization-specific YAML policy up front applies to every machine on that OS version. By his own estimate, that cut remediation per framework from roughly two weeks to about one. It varies by framework.</p>
+            </div>
+          </article>
+
+          <aside class="credentials">
+            <h3 class="credentials__title">Credentials</h3>
+            <dl>
+              <dt>CERT-IN VA/PT Practical Skill Test, Round 3</dt>
+              <dd>Qualified April 2025. A hands-on penetration-testing assessment by India’s national CERT, not a multiple-choice exam.</dd>
+              <dt>ISC2 Certified in Cybersecurity</dt>
+              <dd>Issued October 2024.</dd>
+              <dt>Ongoing practice</dt>
+              <dd>HackTheBox coursework (CMS exploitation, Apache Tomcat attacks, Linux privilege escalation, web attacks) and a personal lab for reconnaissance and exploit development.</dd>
+            </dl>
+          </aside>
+        </div>
+
+        <details class="more">
+          <summary>More security work</summary>
+        <div class="briefs">
+          <article class="brief">
+            <h4>Audit findings</h4>
+            <p>Found 3 critical vulnerabilities across 5 internal audits, and worked with the engineering teams on the fixes.</p>
+          </article>
+          <article class="brief">
+            <h4>Supply-chain response</h4>
+            <p>When the keyv/cacheable npm packages were compromised in August 2026, he wrote a 636-line scanner that checks package-manager caches, follows symlinks and sweeps the filesystem for compromised dependencies.</p>
+          </article>
+          <article class="brief">
+            <h4>Detection tuning</h4>
+            <p>500+ lines of custom SIEM rules, written and tuned to cut false-positive noise so real alerts stand out.</p>
+          </article>
+          <article class="brief">
+            <h4>Governed software installs</h4>
+            <p>A governed software-install tool that enforces an allow-list, avoids handing out broad administrator rights and keeps sensitive actions behind a one-time password.</p>
+          </article>
+          <article class="brief">
+            <h4>Reading the benchmark critically</h4>
+            <p>A benchmark rule was breaking the company’s own installer. He traced it, fixed it, and wrote the design document for application control.</p>
+          </article>
+          <article class="brief">
+            <h4>Certificates and credentials</h4>
+            <p>Built agent-facing inventory endpoints secured with mTLS client-certificate validation on existing certificate infrastructure, and a Windows provisioning script that never accepts plaintext passwords.</p>
+          </article>
+        </div>
+        </details>
+      </section>

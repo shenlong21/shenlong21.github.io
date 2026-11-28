@@ -1,0 +1,37 @@
+      <section id="blog" class="blog post">
+        <header class="section-head">
+          <p class="stamp">Draft: not for publication yet</p>
+          <h2 class="headline">An exclusion rule that never matched</h2>
+          <p class="deck">A composite example about Linux audit rules. The paths and setup below are illustrative.</p>
+        </header>
+        <div class="post__body">
+          <h3>What happened</h3>
+          <p>A monitoring pipeline was drowning in events from one system call. Almost all of them came from a container runtime doing its normal work. An exclusion rule for that program was already in the policy, so the noise should not have been there at all.</p>
+
+          <h3>Why</h3>
+          <p>Two faults, either of which was enough on its own.</p>
+          <pre><code># logs every mount call
+-a always,exit -F arch=b64 -S mount -k mounts
+
+# meant to ignore the container runtime
+-a never,exit -F arch=b64 -S mount -F exe=/runc</code></pre>
+          <p><strong>Order.</strong> The kernel reads rules on the exit list from the top and stops at the first one that matches. The logging rule matched first, so the exclusion below it was never reached.</p>
+          <p><strong>Path.</strong> The <code>exe</code> filter compares the full path of the program. <code>/runc</code> is not <code>/usr/bin/runc</code>, so the rule would have matched nothing even at the top.</p>
+          <pre><code># exclusion first, with the real path
+-a never,exit -F arch=b64 -S mount -F exe=/usr/bin/runc
+-a always,exit -F arch=b64 -S mount -k mounts</code></pre>
+
+          <h3>What would have prevented it</h3>
+          <ul>
+            <li>Test an exclusion by causing the event and checking that nothing is logged, not by checking that the policy loads.</li>
+            <li>Keep exclusions in one block above the rules they override, with a comment saying so.</li>
+            <li>Find the real path on a target machine instead of typing it from memory.</li>
+            <li>Watch event volume per program, so a rule that does nothing shows up.</li>
+          </ul>
+
+          <h3>What to do about it</h3>
+          <p>Fix the order and the path, try it on one machine, confirm that the noise stops <em>and</em> that the detections you care about still fire, then roll it out. An exclusion that is too wide is worse than noise: it hides what you installed the monitoring to see.</p>
+
+          <p class="post__back"><a href="blog.html">All case studies</a></p>
+        </div>
+      </section>

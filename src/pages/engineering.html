@@ -1,0 +1,96 @@
+      <section id="engineering" class="engineering">
+        <header class="section-head">
+          <span class="section-head__page">Page 3</span>
+          <h2 class="headline">Engineering</h2>
+          <p class="deck">A company-wide platform on .NET Core, and a global health project before it.</p>
+        </header>
+
+        <div class="engineering__grid">
+          <article class="story story--lead">
+            <h3 class="story__title">Keeping company machines in line with security policy</h3>
+            <div class="story__body">
+              <p class="dropcap">An internal security configuration and device-management platform. It keeps company machines in line with CIS benchmarks and lets the operations team manage software installs and watch for drift. It is used by 350+ employees.</p>
+              <p>Sachin designed its original architecture: a CQRS/MediatR backend on .NET Core with real-time updates over SignalR. He later moved to other work, and has since come back to build on it.</p>
+              <p>His drift-tracking engine, built on EF Core, shows engineers compliance runs on every managed machine as they happen, with a terminal-style live view built on SignalR and xterm.js. It replaced manual CIS-score audits.</p>
+            </div>
+          </article>
+
+          <aside class="analysis">
+            <h3 class="analysis__title">Why not event sourcing?</h3>
+            <p>For drift tracking, he chose periodic EF Core state diffing over event sourcing. Compliance runs on a schedule, so event-level history wasn’t needed. Idempotent, scheduled automation bundles were cheaper to run and still guaranteed consistent machine state.</p>
+            <p>The simpler pattern was the right one.</p>
+          </aside>
+        </div>
+
+        <details class="more">
+          <summary>More built on the platform</summary>
+        <div class="briefs">
+          <article class="brief">
+            <h4>Software allow-listing</h4>
+            <p>Built end to end: CQRS commands and queries, bulk import, platform summary reports, and OS-aware scripts that run before and after installs.</p>
+          </article>
+          <article class="brief">
+            <h4>Time-boxed OTP</h4>
+            <p>TOTP-style codes, SHA256-hashed and tolerant of clock skew, gate sensitive actions for a limited window. Endpoint scripts report every success and failure.</p>
+          </article>
+          <article class="brief">
+            <h4>Package inventory</h4>
+            <p>Routes, services, pages and navigation, with OS-aware asset visibility across 6+ platform variants. Now used organization-wide.</p>
+          </article>
+          <article class="brief">
+            <h4>Remote-terminal consent</h4>
+            <p>Windows services can’t reliably show a prompt in the user’s session (Session-0 isolation). He replaced a fragile <code>CreateProcessAsUser</code> call with a scheduled task that opens the desktop app’s consent window in the user’s session, with the same flow on Linux. No operator can open a remote shell without the user’s approval, and every outcome is written to an audit log. One commit in this work was co-written with Claude.</p>
+          </article>
+          <article class="brief">
+            <h4>Baseline script editor</h4>
+            <p>A git-backed repository and in-browser editor for baseline scripts. Every save is a commit, a content hash rejects edits made on a stale copy, and each organization can write only inside its own folder. Scripts are syntax-checked as Bash, PowerShell or Python without ever being run, with live lint marks in the editor.</p>
+          </article>
+          <article class="brief">
+            <h4>Admin chat with endpoint users</h4>
+            <p>An admin can message the person at a machine, and the person can reply from the desktop app. The server is the source of truth, with a sequence cursor, delivered and read receipts and idempotent sends, so an offline machine catches up when it returns. Message bodies are kept out of logs.</p>
+          </article>
+          <article class="brief">
+            <h4>Updates that retry sensibly</h4>
+            <p>An agent that can’t update retries with delays that double from one to 15 minutes, remembers its attempts across restarts, and after 15 attempts lands on a dead-letter list. An alert bell in the portal header shows stuck updates and baseline drift. Reconnects use jittered backoff, so a fleet that drops together doesn’t return together.</p>
+          </article>
+          <article class="brief">
+            <h4>Scheduled compliance runs</h4>
+            <p>Hangfire-backed recurring runs, with a separate path for offline agents so a disconnected machine fails visibly instead of reporting success.</p>
+          </article>
+          <article class="brief">
+            <h4>Agent deployment pipeline</h4>
+            <p>Leads the integration and Jenkins CI/CD work for the endpoint agent’s self-updating, manifest-based deployment, on a branch shared with several engineers.</p>
+          </article>
+        </div>
+        </details>
+
+        <article class="story story--who">
+          <h3 class="story__title">A global health project: from developer to primary maintainer</h3>
+          <p>A global health organization’s platform serving ~150 users in 5 countries, with an Angular frontend and a .NET backend on Azure. May 2022 to August 2024.</p>
+          <ul class="facts">
+            <li>Added a centralized authorization framework, enforced across 16 of 18 controllers (~167 endpoints).</li>
+            <li>Migrated the backend from .NET 5 to .NET 8, fixing breaking changes across dependent services.</li>
+            <li>Built centralized exception logging across 5 Azure Functions jobs. It surfaced 5+ critical error sources nobody had seen and cut monitoring effort by 25%.</li>
+            <li>Automated report production with Telerik Document Processing, replacing manual edits to acknowledgements, contents and other front matter.</li>
+            <li>Built a new Angular UI module and the External Expert module’s full lifecycle, including reviewer workflows and a scheduled sync service.</li>
+          </ul>
+        </article>
+
+        <h3 class="subhead">Investigations</h3>
+        <div class="investigations">
+          <article>
+            <h4>A query EF Core couldn’t translate</h4>
+            <p>An in-memory compatibility check inside an EF Core <code>.Where()</code> couldn’t be translated to SQL and crashed at runtime. He materialized the query before filtering, and fixed a second call site with the same failure, not just the one that was reported.</p>
+          </article>
+          <article>
+            <h4>Failures reported as successes</h4>
+            <p>The frontend’s HTTP middleware swallowed error codes, so failed bundle assignments and imports showed as successful, and users were acting on them. Explicit status-code checks fixed it.</p>
+          </article>
+          <article>
+            <h4>Two editors, one counter</h4>
+            <p>A shared code editor’s line numbers, drawn with CSS counters, broke when two editors appeared on one page. Scoping the counter per instance fixed it, and also turned on Bash and PowerShell highlighting, which had never worked.</p>
+          </article>
+        </div>
+
+        <p class="pullquote">A failure you can see beats a success that isn’t one.</p>
+      </section>

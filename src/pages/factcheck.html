@@ -1,0 +1,22 @@
+      <section id="factcheck" class="factcheck">
+        <header class="section-head">
+          <span class="section-head__page">Page 6</span>
+          <h2 class="headline">The Fact-Check Desk</h2>
+          <p class="deck">Someone sent you a script. Before you run it as root, let the desk read it.</p>
+        </header>
+        <div class="factcheck__grid">
+          <div>
+            <label for="factcheck-input">Paste a Bash or PowerShell script</label>
+            <textarea id="factcheck-input" rows="12" spellcheck="false" autocomplete="off"></textarea>
+            <div class="factcheck__actions">
+              <button type="button" class="button" id="factcheck-run">Check the facts</button>
+              <button type="button" class="button button--plain" id="factcheck-sample">Try a bad one</button>
+            </div>
+            <p class="factcheck__note">Your script stays in this browser: nothing is sent or run. This is simple pattern matching, not a security review.</p>
+          </div>
+          <div aria-live="polite">
+            <p class="factcheck__verdict" id="factcheck-verdict">Findings will be printed here.</p>
+            <ol class="factcheck__findings" id="factcheck-findings"></ol>
+          </div>
+        </div>
+      </section>
