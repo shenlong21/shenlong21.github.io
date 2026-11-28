@@ -32,7 +32,7 @@
         if (!event.viewTransition || !from) return;
         // The slide replaces the opening animation
         document.documentElement.dataset.intro = "seen";
-        const order = ["index","career","engineering","security","projects","factcheck","blog","classifieds"];
+        const order = ["index","engineering","security","projects","factcheck","blog","career","classifieds"];
         const at = (url) => {
           const name = new URL(url, location.href).pathname.split("/").pop().replace(".html", "") || "index";
           const i = order.indexOf(name.startsWith("blog") ? "blog" : name);
@@ -59,12 +59,12 @@
       </div>
       <nav class="sections" aria-label="Sections">
         <a href="index.html" data-page="index">Front page</a>
-        <a href="career.html" data-page="career">Career</a>
         <a href="engineering.html" data-page="engineering" aria-current="page" class="is-active">Engineering</a>
         <a href="security.html" data-page="security">Security</a>
         <a href="projects.html" data-page="projects">Projects</a>
         <a href="factcheck.html" data-page="factcheck">Fact-Check</a>
         <a href="blog.html" data-page="blog">Case Studies</a>
+        <a href="career.html" data-page="career">Career</a>
         <a href="classifieds.html" data-page="classifieds">Classifieds</a>
       </nav>
     </header>
@@ -73,7 +73,7 @@
       <section id="engineering" class="engineering">
         <header class="section-head section-head--eared">
           <img class="head-ear" src="assets/plate-engineering-small.webp" alt="Engraving of a drafting table with plans for gears in front of a steam engine" width="480" height="343" />
-          <span class="section-head__page">Page 3</span>
+          <span class="section-head__page">Page 2</span>
           <h2 class="headline">Engineering</h2>
           <p class="deck">A company-wide platform on .NET Core, and a global health project before it.</p>
         </header>
@@ -186,7 +186,7 @@
     </main>
 
     <nav class="pager" aria-label="Turn the page">
-      <a href="career.html" rel="prev">← Career</a>
+      <a href="index.html" rel="prev">← Front page</a>
       <a href="security.html" rel="next">Security →</a>
     </nav>
 

@@ -6,8 +6,8 @@ const art = require('./art.js');
 const root = path.join(__dirname, '..');
 
 const nav = [
-  ['index', 'Front page'], ['career', 'Career'], ['engineering', 'Engineering'], ['security', 'Security'],
-  ['projects', 'Projects'], ['factcheck', 'Fact-Check'], ['blog', 'Case Studies'], ['classifieds', 'Classifieds'],
+  ['index', 'Front page'], ['engineering', 'Engineering'], ['security', 'Security'],
+  ['projects', 'Projects'], ['factcheck', 'Fact-Check'], ['blog', 'Case Studies'], ['career', 'Career'], ['classifieds', 'Classifieds'],
 ];
 
 const pages = {

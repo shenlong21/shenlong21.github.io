@@ -32,7 +32,7 @@
         if (!event.viewTransition || !from) return;
         // The slide replaces the opening animation
         document.documentElement.dataset.intro = "seen";
-        const order = ["index","career","engineering","security","projects","factcheck","blog","classifieds"];
+        const order = ["index","engineering","security","projects","factcheck","blog","career","classifieds"];
         const at = (url) => {
           const name = new URL(url, location.href).pathname.split("/").pop().replace(".html", "") || "index";
           const i = order.indexOf(name.startsWith("blog") ? "blog" : name);
@@ -59,12 +59,12 @@
       </div>
       <nav class="sections" aria-label="Sections">
         <a href="index.html" data-page="index">Front page</a>
-        <a href="career.html" data-page="career">Career</a>
         <a href="engineering.html" data-page="engineering">Engineering</a>
         <a href="security.html" data-page="security">Security</a>
         <a href="projects.html" data-page="projects">Projects</a>
         <a href="factcheck.html" data-page="factcheck" aria-current="page" class="is-active">Fact-Check</a>
         <a href="blog.html" data-page="blog">Case Studies</a>
+        <a href="career.html" data-page="career">Career</a>
         <a href="classifieds.html" data-page="classifieds">Classifieds</a>
       </nav>
     </header>
@@ -73,7 +73,7 @@
       <section id="factcheck" class="factcheck">
         <header class="section-head section-head--eared">
           <img class="head-ear" src="assets/plate-factcheck-small.webp" alt="Engraving of a proofreader’s desk with a magnifying glass over printed pages" width="480" height="313" />
-          <span class="section-head__page">Page 6</span>
+          <span class="section-head__page">Page 5</span>
           <h2 class="headline">The Fact-Check Desk</h2>
           <p class="deck">Someone sent you a script. Before you run it as root, let the desk read it.</p>
         </header>

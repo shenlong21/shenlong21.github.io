@@ -259,20 +259,19 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
 
 /* ---------- Career timeline ---------- */
 /* Line and dots are centred on the same point from these two sizes */
-.timeline { --line: 2px; --dot: 14px; list-style: none; position: relative; max-width: 860px; margin: 0 auto; }
+.timeline { --line: 2px; --dot: 14px; --date: 14rem; list-style: none; position: relative; max-width: 920px; margin: 0 auto; }
 .timeline::before {
-  content: ""; position: absolute; left: calc(50% - var(--line) / 2); top: 0; bottom: 0; width: var(--line);
+  content: ""; position: absolute; left: calc(var(--date) - var(--line) / 2); top: 0; bottom: 0; width: var(--line);
   background: var(--ink); transform: scaleY(var(--progress, 0)); transform-origin: top;
 }
-.timeline__item { position: relative; width: 50%; padding: 0 2.5rem 2.5rem; }
-.timeline__item:nth-child(odd) { text-align: right; }
-.timeline__item:nth-child(even) { margin-left: 50%; }
+/* Dates run down the left of the line, the story fills the rest */
+.timeline__item { position: relative; padding: 0 0 2.5rem calc(var(--date) + 2rem); }
+.timeline__when { position: absolute; left: 0; top: .05rem; width: calc(var(--date) - 1.5rem); text-align: right; white-space: nowrap; }
 .timeline__item::before {
   content: ""; position: absolute; top: .45rem; width: var(--dot); height: var(--dot);
   background: var(--paper); border: 2px solid var(--ink); border-radius: 50%;
 }
-.timeline__item:nth-child(odd)::before { right: calc(var(--dot) / -2); }
-.timeline__item:nth-child(even)::before { left: calc(var(--dot) / -2); }
+.timeline__item::before { left: calc(var(--date) - var(--dot) / 2); }
 .timeline__item--now::before { background: var(--accent); border-color: var(--accent); }
 .timeline__when { font-family: var(--f-sc); font-weight: 700; color: var(--accent); }
 .timeline h3 { font-family: var(--f-head); font-size: 1.4rem; line-height: 1.2; margin-bottom: .35rem; text-wrap: balance; }
@@ -513,8 +512,9 @@ section { padding: 3rem 0; border-bottom: var(--rule-thick); }
   .editorials article + article { border-left: none; padding-left: 0; border-top: var(--rule); padding-top: 1.25rem; }
   .ad--wide { grid-column: auto; }
   .timeline::before { left: calc(var(--dot) / 2 - var(--line) / 2); }
-  .timeline__item:nth-child(n) { width: 100%; margin-left: 0; text-align: left; padding: 0 0 2rem 2.25rem; }
-  .timeline__item:nth-child(odd)::before, .timeline__item:nth-child(even)::before { left: 0; right: auto; }
+  .timeline__item { padding: 0 0 2rem 2.25rem; }
+  .timeline__item::before { left: 0; }
+  .timeline__when { position: static; width: auto; text-align: left; white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -32,7 +32,7 @@
         if (!event.viewTransition || !from) return;
         // The slide replaces the opening animation
         document.documentElement.dataset.intro = "seen";
-        const order = ["index","career","engineering","security","projects","factcheck","blog","classifieds"];
+        const order = ["index","engineering","security","projects","factcheck","blog","career","classifieds"];
         const at = (url) => {
           const name = new URL(url, location.href).pathname.split("/").pop().replace(".html", "") || "index";
           const i = order.indexOf(name.startsWith("blog") ? "blog" : name);
@@ -59,12 +59,12 @@
       </div>
       <nav class="sections" aria-label="Sections">
         <a href="index.html" data-page="index">Front page</a>
-        <a href="career.html" data-page="career">Career</a>
         <a href="engineering.html" data-page="engineering">Engineering</a>
         <a href="security.html" data-page="security">Security</a>
         <a href="projects.html" data-page="projects" aria-current="page" class="is-active">Projects</a>
         <a href="factcheck.html" data-page="factcheck">Fact-Check</a>
         <a href="blog.html" data-page="blog">Case Studies</a>
+        <a href="career.html" data-page="career">Career</a>
         <a href="classifieds.html" data-page="classifieds">Classifieds</a>
       </nav>
     </header>
@@ -72,7 +72,7 @@
     <main class="edition">
       <section id="workshop" class="workshop">
         <header class="section-head">
-          <span class="section-head__page">Page 5</span>
+          <span class="section-head__page">Page 4</span>
           <h2 class="headline">Projects</h2>
           <p class="deck">Things he builds on his own time.</p>
         </header>

@@ -33,7 +33,7 @@
         if (!event.viewTransition || !from) return;
         // The slide replaces the opening animation
         document.documentElement.dataset.intro = "seen";
-        const order = ["index","career","engineering","security","projects","factcheck","blog","classifieds"];
+        const order = ["index","engineering","security","projects","factcheck","blog","career","classifieds"];
         const at = (url) => {
           const name = new URL(url, location.href).pathname.split("/").pop().replace(".html", "") || "index";
           const i = order.indexOf(name.startsWith("blog") ? "blog" : name);
@@ -60,12 +60,12 @@
       </div>
       <nav class="sections" aria-label="Sections">
         <a href="index.html" data-page="index">Front page</a>
-        <a href="career.html" data-page="career">Career</a>
         <a href="engineering.html" data-page="engineering">Engineering</a>
         <a href="security.html" data-page="security">Security</a>
         <a href="projects.html" data-page="projects">Projects</a>
         <a href="factcheck.html" data-page="factcheck">Fact-Check</a>
         <a href="blog.html" data-page="blog" aria-current="page" class="is-active">Case Studies</a>
+        <a href="career.html" data-page="career">Career</a>
         <a href="classifieds.html" data-page="classifieds">Classifieds</a>
       </nav>
     </header>
@@ -118,7 +118,7 @@
 
     <nav class="pager" aria-label="Turn the page">
       <a href="factcheck.html" rel="prev">← Fact-Check</a>
-      <a href="classifieds.html" rel="next">Classifieds →</a>
+      <a href="career.html" rel="next">Career →</a>
     </nav>
 
     <footer class="colophon">
