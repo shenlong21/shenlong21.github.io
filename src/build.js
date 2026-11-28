@@ -18,8 +18,8 @@ const pages = {
   // a page can print several source files, one under the other
   projects: { title: 'Projects', parts: ['projects', 'ai'] },
   factcheck: { title: 'The Fact-Check Desk', scripts: ['factcheck.js'] },
-  blog: { title: 'Case Studies', section: 'blog' },
-  'blog-audit-rule': { title: 'An exclusion rule that never matched', section: 'blog' },
+  blog: { title: 'Case Studies', section: 'blog', description: 'Failures worth learning from: what happened, why, and what would have prevented it.' },
+  'blog-audit-rule': { title: 'An exclusion rule that never matched', section: 'blog', description: 'Two easy mistakes in Linux audit rules, shown with a made-up example.' },
   classifieds: { title: 'Classifieds', parts: ['classifieds', 'letters'] },
 };
 
@@ -83,10 +83,10 @@ function render(name, page) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title}</title>
-  <meta name="description" content="Sachin Jangir is a Lead Solution Analyst at Argusoft in Gandhinagar. He builds full-stack .NET platforms, secures the machines they manage, and builds with LLMs." />
+  <meta name="description" content="${page.description || 'Sachin Jangir is a Lead Solution Analyst at Argusoft in Gandhinagar. He builds full-stack .NET platforms, secures the machines they manage, and builds with LLMs.'}" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${name === 'index' ? 'The Jangir Chronicle: Sachin Jangir' : title}" />
-  <meta property="og:description" content=".NET full-stack engineer. Security engineer on the side." />
+  <meta property="og:description" content="${page.description || '.NET full-stack engineer. Security engineer on the side.'}" />
   <link rel="canonical" href="${url}" />
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="https://shenlong21.github.io/assets/og.png" />
